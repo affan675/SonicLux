@@ -1,0 +1,232 @@
+/* ===============================
+   responsive.css – Layout &
+   Container Queries
+   =============================== */
+
+/* ---- TABLET (max-width: 1024px) ---- */
+@media (max-width: 1024px) {
+  .site-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .navbar {
+    gap: 1.2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+  .logo-icon {
+    font-size: 1.8rem;
+  }
+
+  .search-bar {
+    max-width: 320px;
+  }
+
+  .hero {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .hero-product-card {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .hero-figure {
+    order: -1;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .product-grid-section {
+    padding: 1.5rem 1.5rem 3rem;
+  }
+
+  .grid-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .specs-sidebar {
+    width: 360px;
+  }
+}
+
+/* ---- MOBILE (max-width: 768px) ---- */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .search-bar {
+    order: 3;
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .hero {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .hero-product-card {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .price {
+    font-size: 2rem;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .product-grid-section {
+    padding: 1rem 1rem 2rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .filter-tabs {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    font-size: 0.8rem;
+    padding: 0.5rem 1.2rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .product-card {
+    padding: 1.2rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card-price {
+    font-size: 1.1rem;
+  }
+
+  .specs-sidebar {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-top-left-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-lg);
+  }
+
+  .site-footer {
+    margin: 1.5rem 1rem 2rem;
+    padding: 1.5rem;
+  }
+}
+
+/* ---- SMALL MOBILE (max-width: 480px) ---- */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .hero-product-card {
+    padding: 1.2rem;
+  }
+
+  .spec-highlights {
+    gap: 0.5rem;
+  }
+  .spec {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- CONTAINER QUERIES (for product grid cards) ---- */
+@container grid (max-width: 500px) {
+  .product-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .card-figure {
+    grid-row: span 2;
+    min-width: 90px;
+    max-width: 120px;
+    padding: 0.5rem;
+  }
+  .card-figure img {
+    max-height: 100px;
+  }
+  .card-body {
+    gap: 0.2rem;
+  }
+  .card-cart-btn {
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+  .glass-badge-small {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.6rem;
+    top: 0.4rem;
+    right: 0.4rem;
+  }
+}
+
+/* ---- REDUCE SHADOWS ON TINY SCREENS TO AVOID CLIPPING ---- */
+@media (max-width: 500px) {
+  :root {
+    --shadow-extrude: 
+      8px 8px 16px var(--shadow-dark),
+      -8px -8px 16px var(--shadow-light);
+    --shadow-sunken: 
+      inset 5px 5px 10px var(--shadow-dark),
+      inset -5px -5px 10px var(--shadow-light);
+    --shadow-hover: 
+      12px 12px 20px var(--shadow-dark),
+      -12px -12px 20px var(--shadow-light);
+  }
+
+  .hero-product-card {
+    box-shadow: var(--shadow-extrude);
+  }
+  .product-card {
+    box-shadow: var(--shadow-extrude);
+  }
+}

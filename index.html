@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🎧 SonicLux – Neumorphic Audio Boutique</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <!-- ========== HEADER / NAVIGATION ========== -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#" class="logo" aria-label="SonicLux home">
+        <span class="logo-icon">🎧</span>
+        <span class="logo-text">Sonic<span class="accent">Lux</span></span>
+      </a>
+
+      <form class="search-bar" role="search" aria-label="Site search">
+        <i class="ri-search-line search-icon" aria-hidden="true"></i>
+        <input type="search" id="site-search" placeholder="Search headphones..." autocomplete="off">
+        <button type="submit" class="search-btn neumorph-btn" aria-label="Search">
+          <i class="ri-arrow-right-line" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="nav-actions">
+        <button class="icon-btn neumorph-circle" aria-label="User profile">
+          <i class="ri-user-3-line" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn neumorph-circle cart-btn" id="cart-toggle" aria-label="Shopping cart, 0 items">
+          <i class="ri-shopping-bag-3-line" aria-hidden="true"></i>
+          <span class="cart-badge" id="cart-count" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <article class="hero-product-card neumorph-extruded" id="hero-card">
+        <figure class="hero-figure">
+          <img 
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80" 
+            alt="SonicLux Aura Pro headphones in charcoal with copper accents"
+            loading="eager"
+            class="hero-img"
+          >
+          <figcaption class="glass-badge">🔥 Best Seller</figcaption>
+        </figure>
+        <div class="hero-details">
+          <span class="product-tag">WIRELESS ANC</span>
+          <h1 id="hero-heading" class="hero-title">Aura Pro <span class="accent">X1</span></h1>
+          <p class="hero-subtitle">Studio‑grade immersion, redefined.</p>
+          <div class="spec-highlights">
+            <span class="spec"><i class="ri-speaker-line"></i> 40mm Neodymium</span>
+            <span class="spec"><i class="ri-battery-2-line"></i> 45h Playback</span>
+            <span class="spec"><i class="ri-bluetooth-line"></i> BT 5.3 + LDAC</span>
+          </div>
+          <div class="price-row">
+            <span class="price">$349.<sup>99</sup></span>
+            <span class="rating">★ 4.9 (2.3k)</span>
+          </div>
+          <div class="hero-actions">
+            <button class="add-to-cart-btn neumorph-extruded" id="hero-add-cart" data-product="Aura Pro X1">
+              <i class="ri-shopping-cart-2-line"></i> Add to Cart
+            </button>
+            <button class="specs-btn neumorph-pressed" id="open-specs-sidebar" aria-label="Open technical specifications">
+              <i class="ri-information-line"></i> Full Specs
+            </button>
+          </div>
+        </div>
+        <!-- Dynamic lighting layer for mouse tracking -->
+        <div class="card-lighting" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <!-- PRODUCT GRID SECTION -->
+    <section class="product-grid-section" aria-labelledby="grid-title">
+      <header class="grid-header">
+        <h2 id="grid-title" class="section-title">🎛️ Explore Our Collection</h2>
+        <nav class="filter-tabs" aria-label="Product filter">
+          <button class="filter-btn neumorph-extruded active" data-filter="all">All</button>
+          <button class="filter-btn neumorph-extruded" data-filter="over-ear">Over‑Ear</button>
+          <button class="filter-btn neumorph-extruded" data-filter="in-ear">In‑Ear</button>
+          <button class="filter-btn neumorph-extruded" data-filter="wireless">Wireless</button>
+        </nav>
+      </header>
+
+      <div class="product-grid" id="product-grid">
+        <!-- Product Card 1 (Over-Ear, Wireless) -->
+        <article class="product-card neumorph-extruded" data-category="over-ear wireless">
+          <figure class="card-figure">
+            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&auto=format&fit=crop&q=80" alt="SonicLux Studio Elite" loading="lazy">
+            <figcaption class="glass-badge-small">⚡ Wireless</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title">Studio Elite</h3>
+            <p class="card-category">Over‑Ear · ANC</p>
+            <span class="card-price">$249.<sup>99</sup></span>
+            <button class="card-cart-btn neumorph-extruded add-to-cart-btn" data-product="Studio Elite">
+              <i class="ri-add-line"></i> Add
+            </button>
+          </div>
+        </article>
+
+        <!-- Product Card 2 (In-Ear, Wireless) -->
+        <article class="product-card neumorph-extruded" data-category="in-ear wireless">
+          <figure class="card-figure">
+            <img src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=400&auto=format&fit=crop&q=80" alt="SonicLux AirPods Pro alternative" loading="lazy">
+            <figcaption class="glass-badge-small">✨ New</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title">Zen Buds Pro</h3>
+            <p class="card-category">In‑Ear · ANC</p>
+            <span class="card-price">$179.<sup>99</sup></span>
+            <button class="card-cart-btn neumorph-extruded add-to-cart-btn" data-product="Zen Buds Pro">
+              <i class="ri-add-line"></i> Add
+            </button>
+          </div>
+        </article>
+
+        <!-- Product Card 3 (Over-Ear, Wired) -->
+        <article class="product-card neumorph-extruded" data-category="over-ear">
+          <figure class="card-figure">
+            <img src="https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=400&auto=format&fit=crop&q=80" alt="SonicLux Reference Monitor" loading="lazy">
+            <figcaption class="glass-badge-small">🎚️ Studio</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title">Reference 900X</h3>
+            <p class="card-category">Over‑Ear · Open‑Back</p>
+            <span class="card-price">$499.<sup>99</sup></span>
+            <button class="card-cart-btn neumorph-extruded add-to-cart-btn" data-product="Reference 900X">
+              <i class="ri-add-line"></i> Add
+            </button>
+          </div>
+        </article>
+
+        <!-- Product Card 4 (In-Ear, Wired) -->
+        <article class="product-card neumorph-extruded" data-category="in-ear">
+          <figure class="card-figure">
+            <img src="https://images.unsplash.com/photo-1505740106531-4243f3831c78?w=400&auto=format&fit=crop&q=80" alt="SonicLux IEM Stage" loading="lazy">
+            <figcaption class="glass-badge-small">🎤 IEM</figcaption>
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title">Stage IEM 5</h3>
+            <p class="card-category">In‑Ear · Wired</p>
+            <span class="card-price">$129.<sup>99</sup></span>
+            <button class="card-cart-btn neumorph-extruded add-to-cart-btn" data-product="Stage IEM 5">
+              <i class="ri-add-line"></i> Add
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== SPECS SIDEBAR (OFF‑CANVAS) ========== -->
+  <aside class="specs-sidebar glass-panel" id="specs-sidebar" aria-hidden="true">
+    <div class="sidebar-header">
+      <h2>📋 Technical Specifications</h2>
+      <button class="icon-btn neumorph-circle close-sidebar" id="close-specs-sidebar" aria-label="Close specifications">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+    <div class="sidebar-content">
+      <dl class="spec-list">
+        <div class="spec-item">
+          <dt>Driver Diameter</dt>
+          <dd>40 mm, Neodymium</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Frequency Response</dt>
+          <dd>4 Hz – 40 kHz</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Impedance</dt>
+          <dd>32 Ω (Active), 16 Ω (Passive)</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Sensitivity</dt>
+          <dd>105 dB / mW at 1 kHz</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Bluetooth</dt>
+          <dd>5.3, LDAC, AAC, SBC</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Noise Cancellation</dt>
+          <dd>Hybrid ANC, up to -38 dB</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Battery Life</dt>
+          <dd>45 h (ANC on), 60 h (ANC off)</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Charging</dt>
+          <dd>USB‑C, 10 min = 5 h playback</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Weight</dt>
+          <dd>252 g</dd>
+        </div>
+        <div class="spec-item">
+          <dt>In the Box</dt>
+          <dd>Headphones, Cable, Case, Adapter</dd>
+        </div>
+      </dl>
+    </div>
+  </aside>
+  <!-- Overlay backdrop for sidebar -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer neumorph-extruded">
+    <p>© 2026 SonicLux Audio – Crafted with precision &amp; 💙</p>
+    <small>All rights reserved. Neumorphic design experiment.</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
